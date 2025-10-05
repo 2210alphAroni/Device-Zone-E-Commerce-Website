@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Device Zone</title>
+  <link rel="icon" href="/static/img/favicon.png">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======== Global Reset ======== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(
+        rgba(10, 25, 50, 0.9),
+        rgba(10, 25, 50, 0.5)
+      ), url('/static/img/Shop.png') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      height: 100vh;
+    }
+
+    /* ======== Form Container ======== */
+    .login-container {
+      background: rgba(0, 0, 0, 0.1);
+      padding: 2.5rem 3rem;
+      border-radius: 20px;
+      width: 380px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .login-container h2 {
+      color: #ffdd66;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .login-container p.subtitle {
+      color: #ccc;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    /* ======== Input Fields ======== */
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 15px;
+      outline: none;
+      transition: border 0.3s, background 0.3s;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .login-container input:focus {
+      border-color: sandybrown;
+      background: #fff;
+    }
+
+    /* ======== Submit Button ======== */
+    .login-container button {
+      background-color: sandybrown;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-container button:hover {
+      background-color: #0a1932;
+    }
+
+    /* ======== Register Link ======== */
+    .register-text {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .register-text a {
+      color: mediumspringgreen;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .register-text a:hover {
+      color: #ddd;
+      text-decoration: underline;
+    }
+
+    /* ======== Animation ======== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== Error Message ======== */
+    .error {
+      color: #ff8080;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+        /* resposive */
+    /* @media (max-width: 768px) {
+    body{
+        background: linear-gradient(to right, rgba(10,25,50,0.8), rgba(10,25,50,0.3));
+    }
+    } */
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <p class="subtitle">Welcome back to Device Zone!</p>
+
+    {% if messages %}
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      {% if form.errors %}
+        <p class="error">Invalid username or password.</p>
+      {% endif %}
+
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+
+      <button type="submit">Login</button><br><br>
+      <a style="color: #ddd; text-decoration: none; font-size: small;" href="{% url 'home' %}">Home</a><br>
+
+      <p><a href="{% url 'password_reset' %}" style="color:#00c3ff; text-decoration: none;">Forgot your password?</a></p>
+
+      <p class="register-text">
+        Don’t have an account?
+        <a href="{% url 'register' %}">Register here</a>
+      </p>
+    </form>
+  </div>
+</body>
+</html>

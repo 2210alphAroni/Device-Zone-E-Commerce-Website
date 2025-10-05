@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section id="contact">
+  <h2>{{forminfo.getin}} <span>{{forminfo.touch}}</span></h2>
+  <p class="subtitle">{{forminfo.title}}</p>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+      <a href="{% url 'home' %}">{{forminfo.nav1}} </a> {{forminfo.slash}} <span> {{forminfo.nav7}}</span>
+    </nav><br>
+
+  <div class="contact-container">
+    <!-- Left Side Info + Map -->
+    <div class="contact-left">
+      <div class="contact-info">
+        {% for card in contactcard %}
+        <div class="info-card">
+          <i class="fas fa-phone-alt"></i>
+          <h3>{{card.name}}</h3>
+          <p>{{card.title}}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <br><br>
+
+      <!-- Google Map -->
+      <!-- Google Map for Mirzapur, Tangail -->
+      <!-- Google Map for 423W+X3P, Mirzapur -->
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.056816672876!2d90.086500875!3d24.1032001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755f4c9abcdef01%3A0x123456789abcdef!2s423W%2BX3P%20Mirzapur%2C%20Bangladesh!5e0!3m2!1sen!2sbd!4v1699999999999!5m2!1sen!2sbd"
+          width="100%"
+          height="300"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+
+    <!-- Right Side Form -->
+    <form class="contact-form" method="post">
+
+      {% csrf_token %}
+      <div class="input-group">
+        <input type="text" name="name" required>
+        <label>{{forminfo.name}}</label>
+      </div>
+      <div class="input-group">
+        <input type="email" name="email" required>
+        <label>{{forminfo.email}}</label>
+      </div>
+      <div class="input-group">
+        <textarea name="message" required></textarea>
+        <label>{{forminfo.mess}}</label>
+      </div>
+      <button type="submit" class="btn">{{forminfo.send}}</button>
+    </form>
+  </div>
+</section>
+
+
+
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/site.js"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!-- Place this just before </body> -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">{{info.logo1}} <span>{{info.logo2}}</span></div>
+      <p>{{info.title}}</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>{{info.name1}}</h4>
+        <a href="{% url 'home' %}">{{info.n1}}</a>
+        <a href="{% url 'about' %}">{{info.n2}}</a>
+        <a href="{% url 'contact' %}">{{info.n3}}</a>
+      </div>
+      <div class="footer-col">
+        <h4>{{info.name2}}</h4>
+        <a href="{% url 'smartphone' %}">{{info.n4}}</a>
+        <a href="{% url 'offers' %}">{{info.n5}}</a>
+        <a href="{% url 'accessories' %}">{{info.n6}}</a>
+      </div>
+      <div class="footer-col">
+        <h4>{{info.name3}}</h4>
+        <a href="{% url 'faq' %}">{{info.n7}}</a>
+        <a href="{% url 'returns' %}">{{info.n8}}</a>
+        <a href="{% url 'PrivacyPolicy' %}">{{info.n9}}</a>
+      </div>
+      <div class="footer-col">
+        <h4>{{info.name4}}</h4>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/ronystorys" aria-label="Facebook" target="_blank"> {{info.l1}} </a>
+          <a href="https://www.linkedin.com/in/nabinur-islam-roni-46b894373?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn" target="_blank"> {{info.l2}} </a>
+          <a href="https://github.com/2210alphAroni" aria-label="Github" target="_blank"> {{info.l3}} </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>{{info.name5}}</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Email">{{info.email}}</a>
+          <a href="#" aria-label="Phone">{{info.number}}</a>
+          <a href="#" aria-label="Address">{{info.addr}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+  {{info.copyright}}
+  <br><br>
+  <span style="font-size: 10px; color: grey;">Developed By: Md. Nabinur Islam Roni</span>
+</div>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTopBtn" class="scroll-top-btn">{{info.arrow}}</button>
+
+
+</footer>

@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="product-environment">
+  <h2>Shop <span>Now!</span></h2>
+  <p class="subtitle">It's time to buy phone with Device-Zone.</p>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+    <a href="{% url 'home' %}">Home</a> / <span>Smartphones</span>
+  </nav>
+  <br>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    {% if smartphones %}
+      {% for phone in smartphones %}
+        <div class="product-card" data-id="{{ phone.id }}">
+          <div class="image-container">
+            {% if phone.fimg %}
+              <img src="{{ phone.fimg.url }}" alt="{{ phone.name }} Front" class="img-front">
+            {% endif %}
+            {% if phone.bimg %}
+              <img src="{{ phone.bimg.url }}" alt="{{ phone.name }} Back" class="img-back">
+            {% endif %}
+          </div>
+          <div class="info">
+            <h3 class="phone-name">{{ phone.name }}</h3>
+            <p class="phone-title">{{ phone.title }}</p>
+            <p class="display-size">{{ phone.size }}</p>
+            <p class="color-options">{{ phone.option }}</p>
+            <p class="price">৳{{ phone.price }}</p>
+            <button class="add-to-cart">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="color: #ffdd66;">No smartphones found{% if query %} for "{{ query }}"{% endif %}.</p>
+    {% endif %}
+  </div>
+
+  <!-- See More Button -->
+  <div class="container">
+    <a href="{% url 'newarrival' %}">
+      <img width="10%" src="/static/img/Shopnow.jpg" alt="shopnowbtn">
+    </a>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+{% endblock %}

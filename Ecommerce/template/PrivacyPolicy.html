@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="contains">
+
+    <div class="privacy-container">
+        <h2 class="pri">Privacy <span>Policy</span></h2>
+        <p>At <strong>Device Zone</strong>, your privacy is our priority. We are committed to protecting your personal information and ensuring transparency about how it is collected, used, and stored.</p>
+
+        <br><br>
+
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb">
+            <a class="bre" href="{% url 'home' %}">Home </a> / <span> Privacy Policy</span>
+            </nav><br>
+
+        <h2>Information We Collect</h2>
+        <ul class="privacy-list">
+            <li>Personal details you provide during account registration or orders.</li>
+            <li>Payment and billing information.</li>
+            <li>Browsing activity on our website for improving user experience.</li>
+        </ul>
+
+        <h2>How We Use Your Information</h2>
+        <ul class="privacy-list">
+            <li>To process your orders and manage accounts.</li>
+            <li>To provide personalized product recommendations and promotions.</li>
+            <li>To communicate important updates and offers securely.</li>
+        </ul>
+
+        <h2>Data Security</h2>
+        <p>We implement advanced security measures to protect your data from unauthorized access, disclosure, or misuse. All sensitive information is encrypted during transmission.</p>
+
+        <h2>Sharing Information</h2>
+        <p>Device Zone never sells your personal data. We may share information with trusted partners only to provide services, such as payment processors and delivery companies.</p>
+
+        <h2>Your Rights</h2>
+        <ul class="privacy-list">
+            <li>Access and update your personal information.</li>
+            <li>Request deletion of your data, subject to legal requirements.</li>
+            <li>Opt-out of marketing communications anytime.</li>
+        </ul>
+
+        <h2>Contact Us</h2>
+        <p>If you have any questions regarding your privacy or our practices, please <a href="{% url 'contact' %}" style="color:mediumaquamarine; text-decoration: none;">contact our support team</a>.</p>
+    </div>
+
+
+</section>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+{% endblock %}

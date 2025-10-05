@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<section class="new-arrivals">
+  <h2>New Arrivals <span>Phones</span></h2>
+  <p class="subtitle">Explore the latest smartphones — premium performance meets stunning design.</p>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+      <a href="{% url 'home' %}">Home </a> / <span> NewArrival</span>
+    </nav><br>
+
+  <div class="arrival-slider">
+    {% if arrival %}
+    {% for arr in arrival %}
+     <div class="arrival-item">
+      <img src="{{arr.image.url}}" alt="{{arr.image}}">
+      <div class="details">
+        <h3>{{arr.title}}</h3>
+        <p>{{arr.compat}}</p>
+        <span class="price">৳{{arr.price}}</span>
+        <br><br>
+        <button 
+        class="add-to-cart" 
+        data-id="{{arr.id}}" 
+        data-name="{{arr.title}}" 
+        data-price="{{arr.price}}"
+      >
+        Add to Cart
+      </button>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+        <p style="color:#ffdd66; font-weight:bold;">No newarrival found {% if query %} for "{{ query }}"{% endif %} !</p>
+    {% endif %}
+    
+  </div>
+</section>
+
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+<script src="/static/js/cart1.js"></script>
+{% endblock %}

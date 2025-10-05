@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section id="payment-section">
+  <br><br>
+  <h2>Payment <span>Process</span></h2><br><br>
+
+  <nav class="breadcrumb">
+    <a href="{% url 'home' %}">Home </a> / <span>Payment</span>
+  </nav><br><br>
+
+  <form id="checkout-form" method="POST">
+    <div id="checkout-items"></div>
+    <div id="checkout-total"></div>
+    <br>
+    {% csrf_token %}
+    <label>Name: <input type="text" name="name" required></label><br>
+    <label>Phone: <input type="text" name="phone" required></label><br>
+    <label>Address: <input type="text" name="address" required></label><br>
+    <input type="hidden" name="cart_data" id="cart-data">
+    <button type="submit" id="pay-button">Confirm & Pay</button>
+  </form><br><br>
+</section>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+<script src="/static/js/payment.js"></script>
+{% endblock %}

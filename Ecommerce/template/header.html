@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ all.title }}</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="{{ all.favicon.url }}">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <h3 class="locationinfo"><img class="img" src="/static/img/pngtree-3d-location-icon-map-logo-design-symbol-transparent-background-vector-png-image_7166709.png" alt="pngtree_location">
+   বরাটি-বাজার; মির্জাপুর, টাঙ্গাইল - ঢাকা_বিভাগ - পোস্ট কোড: ১৯৪০</h3>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">{{ all.logo1 }} <span>{{ all.logo2 }}</span></div>
+
+    <ul>
+      <li class="dropdown">
+        <a href="{% url 'home' %}">{{ all.nav1 }}</a>
+        <div class="dropdown-menu">
+          <!-- base.html or header.html -->
+          {% if user.is_authenticated %}
+              <div class="user-info">
+                  <p>Welcome, {{ user.first_name|default:user.username }}!</p>
+                  <a href="{% url 'profile' %}">Profile</a>
+                  <a href="{% url 'logout' %}">Logout</a>
+              </div>
+          {% else %}
+              <div class="auth-links">
+                  <a href="{% url 'login' %}">Login</a>
+                  <a href="{% url 'register' %}">Register</a>
+              </div>
+          {% endif %}
+
+        </div>
+      </li>
+      <li><a href="{% url 'about' %}">{{ all.nav2 }}</a></li>
+
+      <li class="dropdown">
+        <a>{{ all.dropdown }}</a>
+        <div class="dropdown-menu">
+          <a href="{% url 'smartphone' %}">{{ all.nav3 }}</a>
+          <a href="{% url 'accessories' %}">{{ all.nav4 }}</a>
+          <a href="{% url 'newarrival' %}">{{ all.nav5 }}</a>
+          <a href="{% url 'offers' %}">{{ all.nav6 }}</a>
+        </div>
+      </li>
+
+      <li><a href="{% url 'contact' %}">{{ all.nav7 }}</a></li>
+    </ul>
+
+    <div class="icons">
+      <!-- Search icon -->
+      <svg id="search-toggle" viewBox="0 0 24 24">
+        <path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 001.48-5.34C15.41 5.59 13.28 3.5 10.75 3.5S6.09 5.59 6.09 8.18s2.13 4.68 4.66 4.68c1.61 0 3.07-.72 4.03-1.86l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-4.75 0C9.01 14 7 11.99 7 9.75S9.01 5.5 11.75 5.5 16.5 7.51 16.5 9.75 14.49 14 11.75 14z"/>
+      </svg>
+
+      <!-- Cart icon -->
+      <div class="cart-container"> 
+        <img src="/static/img/cart.png" id="cart-icon"> 
+        <div class="cart-popup" id="cart-popup"> 
+          <span class="close-popup" id="close-popup">&times;</span>
+          <h4>Your Cart</h4>
+          <div id="cart-items">Your cart is empty.</div>
+          <div id="cart-summary"></div>
+          <button class="checkout-btn">CheckOut</button> 
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <form method="get" action="{% url 'global_search' %}">
+      <input type="text" name="q" placeholder="{{ all.placeholder }}" required>
+    </form>
+  </div>

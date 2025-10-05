@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile | Device Zone</title>
+    <link rel="icon" href="/static/img/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(
+                rgba(10, 25, 50, 0.85),
+                rgba(10, 25, 50, 0.5)
+            ), url('/static/img/Shop.png') center/cover no-repeat;
+            color: #fff;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-items: flex-start;
+            height: 100vh;
+        }
+        .profile-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 2rem 3rem;
+            border-radius: 15px;
+            width: 400px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease;
+        }
+        .profile-container h2 {
+            color: #ffdd66;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .profile-container p {
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+        .profile-container strong {
+            color: #f0a500;
+        }
+        .profile-container a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: sandybrown;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        .profile-container a:hover {
+            background-color: #0a1932;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <h2>Your Profile</h2>
+        <p><strong>Username:</strong> {{ profile.user.username }}</p>
+        <p><strong>Full Name:</strong> {{ profile.user.first_name }}</p>
+        <p><strong>Email:</strong> {{ profile.user.email }}</p>
+        <p><strong>Phone:</strong> {{ profile.phone }}</p>
+        <p><strong>Address:</strong> {{ profile.address }}</p>
+
+        <a href="{% url 'delete_account' %}">Delete Account</a>
+        <a href="{% url 'home' %}">Home</a>
+    </div>
+</body>
+</html>

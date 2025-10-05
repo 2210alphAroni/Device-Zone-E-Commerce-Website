@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section id="offers">
+  <h2>Exclusive <span>Offers</span></h2>
+  <p class="subtitle">Grab the hottest deals before they vanish—crafted for the discerning customer.</p>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+      <a href="{% url 'home' %}">Home </a> / <span> Offers</span>
+    </nav><br>
+
+  <div class="offers-grid">
+    {% for off in offer %}
+    <div class="offer-card">
+      <div class="ribbon">{{off.ribbon}}</div>
+      <img src="{{off.image.url}}" alt="{{off.image}}">
+      <div class="info">
+        <h3>{{off.title}}</h3>
+        <p>{{off.compat}}</p>
+        <span class="price">৳{{off.price1}} <del style="font-size: 25px;">৳{{off.price2}}</del></span>
+        <a href="{% url 'newarrival' %}"><button class="btn">{{off.btn}}</button></a>
+        <p class="offer-note">{{off.offer_note}}</p>
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- offer card 4 -->
+    <p class="offers-paragraph">
+    <img style="width: 15%;" src="/static/img/unlock.png" alt="unlock">Unlock unbeatable deals on the latest smartphones and accessories! 
+    Shop now and enjoy <span class="highlight">flash discounts, free gifts, and limited-time bundles</span> 
+    crafted exclusively for Device Zone enthusiasts. Explore our <span class="highlight">top-rated devices, cutting-edge features, and exclusive online offers</span> 
+    that you won’t find anywhere else. Stay ahead with <span class="highlight">early access to new launches, member-only perks, and premium warranties</span> 
+    designed to make your tech experience seamless and luxurious.
+    </p>
+
+  </div>
+</section>
+
+
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+{% endblock %}

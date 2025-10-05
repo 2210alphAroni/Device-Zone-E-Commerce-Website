@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Accessories Section: Device Zone (HTML only) -->
+<section id="accessories" class="device-zone">
+  <h2> Phone <span>Accessories</span></h2>
+  <p class="subtitle">Chargers, Cables, Earphones, Batteries, Ports & more — compatible with most USB-C Androids and other device (Lightning).</p>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+      <a href="{% url 'home' %}">Home </a> / <span> Accessories</span>
+    </nav><br>
+<br><br>
+  <div class="grid">
+    {% if accessories %}
+        {% for acc in accessories %}
+        <article class="card">
+          <img src="{{acc.image.url}}" alt="{{acc.image}}">
+          <div class="info">
+            <h3>{{acc.title}}</h3>
+            <p class="compat">{{acc.compat}}</p>
+            <p class="price">৳{{acc.price}}</p>
+            <button 
+              class="add-to-cart" 
+              data-id="{{acc.id}}" 
+              data-name="{{acc.title}}" 
+              data-price="{{acc.price}}"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </article>
+        {% endfor %}
+    {% else %}
+        <p style="color:#ffdd66; font-weight:bold;">No accessories found {% if query %} for "{{ query }}"{% endif %} !</p>
+    {% endif %}
+    
+  </div>
+</section>
+
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+<script src="/static/js/cart1.js"></script>
+
+{% endblock %}

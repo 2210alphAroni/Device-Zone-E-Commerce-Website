@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- cart-section.html -->
+ <article class="cart">
+  <section id="cart-section">
+  <h2>Your <span>Cart</span></h2>
+
+  <!-- Premium message -->
+  <div class="cart-intro">
+    <p>Thank you for shopping with us! Review your selected products below before proceeding to checkout.</p>
+    <p>All prices include VAT and applicable taxes. Free shipping on orders over ৳5,000!</p>
+  </div>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+      <a href="{% url 'home' %}">Home </a> / <span> Cart</span>
+    </nav><br><br>
+
+  <!-- Cart items -->
+  <div id="cart-page-items"></div><br>
+
+  <!-- Cart summary -->
+  <div id="cart-page-total"></div><br><br>
+
+  <!-- Clear cart button -->
+  <div class="cart-actions">
+    <button id="clear-cart-btn">Clear Cart</button>
+  </div>
+
+  <!-- Analysis / stats -->
+  <div class="cart-analysis">
+    <h3>Cart Insights</h3>
+    <p>Total items in your cart: <span id="analysis-items">0</span></p>
+    <p>Estimated total: ৳<span id="analysis-total">0</span></p>
+    <p>Average price per item: ৳<span id="analysis-average">0</span></p>
+    <p>Tip: Add more items to reach free shipping and save more!</p>
+    <!-- payment button -->
+    <div class="make_payment">
+      <button><a style="text-decoration: none; color: whitesmoke;" href="{% url 'payment' %}">Payment</a></button>
+    </div>
+  </div>
+
+</section>
+ </article>
+
+
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+<script src="/static/js/cart.js"></script>
+{% endblock %}

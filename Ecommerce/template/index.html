@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Feature Phones Section -->
+<section class="feature-phones">
+  <em>{{home.title}}</em>
+  <div class="slider">
+    <div class="slides">
+      <!-- 5 phone slides -->
+       {% for s in slide %}
+      <div class="slide active">
+        <img src="{{s.featureimg.url}}" alt="Phone png">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Popup -->
+<div class="popup-overlay" id="popup">
+    <div class="popup-content">
+        <button class="popup-close" id="closePopup">&times;</button>
+        <img src="{{home.popup.url}}" alt="Popup Image">
+    </div>
+</div>
+
+ <section class="hero-section">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>{{home.title1}}</h1>
+      <p>{{home.des}}</p>
+      <a href="{% url 'smartphone' %}"><img style="width: 25%;" src="{{home.button.url}}" alt="shopnowbtn"></a>
+      <div class="trust-badges">
+        <span>{{home.arrival}}</span>
+        <span>{{home.returns}}</span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="{{home.homeimg.url}}" alt="Latest smartphone from Device Zone">
+    </div>
+  </div>
+</section>
+
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/site.js"></script>
+
+{% endblock %}

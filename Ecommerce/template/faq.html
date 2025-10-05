@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="contains">
+  <div class="faq-container">
+    <h2>Frequently <span>Asked Questions</span></h2>
+    <br><br>
+
+    <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+      <a href="{% url 'home' %}">Home </a> / <span> FAQ</span>
+    </nav><br>
+
+    <div class="faq-item">
+      <div class="faq-question">How do I create an account?</div>
+      <div class="faq-answer">
+        <p>You can register by clicking the “Register” button in the top when cursor hover the Home menu. You’ll need to provide your name, email, username, password, phone, and address. After that, you’ll be ready to login.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">What if I forget my password?</div>
+      <div class="faq-answer">
+        <p>If you forget your password, use the “Forgot Password” link on the login page. You’ll receive an email with steps to reset your password safely.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">How do I place an order?</div>
+      <div class="faq-answer">
+        <p>Browse our catalogue of devices and accessories, add items to your cart, then proceed to checkout. Provide your shipping address and payment details, then confirm the order.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Can I track my order?</div>
+      <div class="faq-answer">
+        <p>Yes! Once you place an order, we will send you an email with a tracking link. You can also check your orders in your account dashboard.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">How can I contact support?</div>
+      <div class="faq-answer">
+        <p>You can contact us through our Contact page under “Support” in the menu, or email us at <strong>nabinuri80@gmail.com</strong>. We’ll respond as soon as possible.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">What is your return policy?</div>
+      <div class="faq-answer">
+        <p>We accept returns within 7 days of delivery. Items must be unused, in original packaging. Contact support to initiate a return.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+<script src="/static/js/faq.js"></script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="search-results">
+  <h2>Search Results for "{{ query }}"</h2>
+
+  <!-- Smartphones results -->
+  <h3>Smartphones</h3>
+  {% if smartphones %}
+    <div class="grid">
+      {% for phone in smartphones %}
+        <article class="card">
+        <div class="image-container">
+            {% if phone.fimg %}
+              <img src="{{ phone.fimg.url }}" alt="{{ phone.name }} Front" class="img-front">
+            {% endif %}
+            {% if phone.bimg %}
+              <img src="{{ phone.bimg.url }}" alt="{{ phone.name }} Back" class="img-back">
+            {% endif %}
+        </div>
+          <h4>{{ phone.name }}</h4>
+          <p>{{ phone.title }}</p>
+          <p>{{ phone.size }}</p>
+          <p>{{ phone.option }}</p>
+          <p>৳{{ phone.price }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No smartphones found.</p>
+  {% endif %}
+
+  <br><br>
+
+  <!-- Accessories results -->
+  <h3>Accessories</h3>
+  {% if accessories %}
+    <div class="grid">
+      {% for acc in accessories %}
+        <article class="card">
+          <img src="{{acc.image.url}}" alt="{{acc.image}}">
+          <h4>{{ acc.title }}</h4>
+          <p>{{ acc.compat }}</p>
+          <p>৳{{ acc.price }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No accessories found.</p>
+  {% endif %}
+
+
+  <br><br>
+
+  <!-- New Arrival results -->
+  <h3>New Arrival</h3>
+  {% if arrival %}
+    <div class="grid">
+      {% for arr in arrival %}
+        <article class="card">
+          <img src="{{arr.image.url}}" alt="{{arr.image}}">
+          <h4>{{ arr.title }}</h4>
+          <p>{{ arr.compat }}</p>
+          <p>৳{{ arr.price }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No newarrival found.</p>
+  {% endif %}
+
+  <br><br><br>
+
+   <!-- See More Button -->
+  <div class="container">
+    <a href="{% url 'smartphone' %}">
+      <img width="10%" src="/static/img/Shopnow.jpg" alt="shopnowbtn">
+    </a>
+    <a href="{% url 'accessories' %}">
+      <img width="10%" src="/static/img/Shopnow.jpg" alt="shopnowbtn">
+    </a>
+    <a href="{% url 'newarrival' %}">
+      <img width="10%" src="/static/img/Shopnow.jpg" alt="shopnowbtn">
+    </a>
+  </div>
+</div>
+
+</section>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+{% endblock %}

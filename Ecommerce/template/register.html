@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Device Zone</title>
+  <link rel="icon" href="/static/img/favicon.png">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======== Global Reset ======== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(
+        rgba(10, 25, 50, 0.9),
+        rgba(10, 25, 50, 0.5)
+      ), url('/static/img/Shop.png') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    /* ======== Form Container ======== */
+    .register-container {
+      background:rgba(0, 0, 0, 0.1);
+      padding: 2.5rem 3rem;
+      border-radius: 20px;
+      width: 420px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .register-container h2 {
+      color: #ffdd66;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .register-container p.subtitle {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    /* ======== Input Fields ======== */
+    .form-group {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #0a1932;
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 70px;
+    }
+
+    /* ======== Submit Button ======== */
+    .btn {
+      background-color: sandybrown;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #0a1932;
+    }
+
+    /* ======== Login Link ======== */
+    .login-text {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .login-text a {
+      color: mediumspringgreen;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .login-text a:hover {
+      color: #ddd;
+      text-decoration: underline;
+    }
+
+    /* ======== Animation ======== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* resposive */
+    /* @media (max-width: 768px) {
+      body{
+        background: linear-gradient(to right, rgba(10,25,50,0.8), rgba(10,25,50,0.3));
+      }
+    } */
+  </style>
+</head>
+
+<body>
+  <div class="register-container">
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Join Device Zone to explore the best deals!</p>
+
+    {% if messages %}
+    {% for message in messages %}
+      <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+    <form method="POST" action="#">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" placeholder="Enter your address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password1">Password</label>
+        <input type="password" id="password1" name="password1" placeholder="Enter password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password2">Confirm Password</label>
+        <input type="password" id="password2" name="password2" placeholder="Confirm password" required>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+
+      <p class="login-text">
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+      </p>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+  <section class="about-zone">
+  <div class="intro">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+      <a href="{% url 'home' %}">{{intro.nav1}} </a> {{intro.slash}} <span> {{intro.nav2}}</span>
+    </nav><br>
+    <h1>{{intro.title}}</h1>
+    <p>{{intro.des}}</p>
+  </div>
+
+  <div class="story-visual">
+    <div class="story-text">
+      <h2>{{intro.title1}}</h2>
+      <p>{{intro.des1}}</p>
+    </div>
+    <div class="story-image">
+      <img src="{{intro.img.url}}" alt="Device browsing experience">
+    </div>
+  </div>
+<br>
+  <div class="interactive-elements">
+  <h2>{{intro.title2}}</h2>
+  <div class="timeline">
+    {% for tl in timeline %}
+    <!-- Example milestone entries -->
+    <div class="timeline-item">
+      <h3>{{tl.year}}</h3>
+      <p>{{tl.title}}</p>
+    </div>
+    {% endfor %}
+    <!-- Add more timeline items as needed -->
+  </div>
+</div>
+<br>
+<div class="team-credentials">
+  <h2>{{intro.title3}}</h2>
+  <div class="team-grid">
+    {% for team in team %}
+    <!-- Example team member cards -->
+    <div class="team-member">
+      <img src="{{team.img.url}}" alt="Jane Doe">
+      <h3>{{team.name}}</h3>
+      <p>{{team.position}}</p>
+    </div><br>
+    {% endfor %}
+    <!-- Add more team members as needed -->
+  </div>
+</div>
+<hr>
+<br>
+<div class="social-proof">
+  <h2>{{intro.title4}}</h2>
+  <div class="testimonials">
+    {% for tes in testimonial %}
+    <!-- Example static testimonial or carousel structure -->
+    <div class="testimonial">
+      <p>{{tes.title}}</p>
+      <cite>{{tes.designation}}</cite>
+    </div>
+    <!-- Add more testimonials or a carousel plugin here -->
+     {% endfor %}
+  </div>
+</div>
+
+  <div class="about-cta">
+    <h2>{{intro.title5}}</h2>
+    <button><a href="{% url 'smartphone' %}">{{intro.title6}}</a></button>
+  </div>
+</section>
+
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+
+{% endblock %}

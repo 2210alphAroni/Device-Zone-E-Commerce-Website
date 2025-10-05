@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="return-container">
+    <h2>Easy <span>Returns & Refunds</span></h2><br>
+    <p>Your satisfaction is our top priority. Follow these simple steps to return your product and get a hassle-free refund or replacement.</p>
+
+    <br><br>
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+        <a href="{% url 'home' %}">Home </a> / <span> Returns</span>
+        </nav><br>
+
+    <!-- Steps Section -->
+    <div class="return-steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Request a Return</h3>
+            <p>Contact our support team within 7 days of delivery via email or phone to initiate your return request.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Pack Your Item</h3>
+            <p>Securely pack the product in its original packaging with all accessories and invoice.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Ship It Back</h3>
+            <p>Use the prepaid return label we provide to send the item back to us safely.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <h3>Get Refund or Replacement</h3>
+            <p>Once we receive your product, we’ll process your refund or send a replacement within 5 business days.</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/site.js"></script>
+{% endblock %}
