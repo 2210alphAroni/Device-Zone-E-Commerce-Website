@@ -33,7 +33,7 @@ EMAIL_HOST = 'smtp.gmail.com'     # or your email provider
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'pstaru8@gmail.com'      # replace with your Gmail
-EMAIL_HOST_PASSWORD = '5588 5467 9840 9177'     # not Gmail password! Use App Password
+EMAIL_HOST_PASSWORD = '0000'     # not Gmail password! Use App Password
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 
